@@ -27,10 +27,27 @@ test('classifyStatus maps soundcloud statuses', () => {
   assert.equal(classifyStatus('soundcloud', 429), 'rate-limited');
 });
 
-test('oembedUrl rejects unsupported songs', () => {
+test('oembedUrl rejects unsupported types and missing ids', () => {
   assert.equal(oembedUrl({ type: 'spotify', fkid: 'x' }), null);
-  assert.equal(oembedUrl({ type: 'youtube', fkid: 'short' }), null);
-  assert.equal(oembedUrl({ type: 'soundcloud', fkid: 'abc' }), null);
+  assert.equal(oembedUrl({ type: 'youtube', fkid: null }), null);
+  assert.equal(oembedUrl({ type: 'youtube', fkid: '' }), null);
+  assert.equal(oembedUrl({ type: 'soundcloud', fkid: null }), null);
+});
+
+test('oembedUrl accepts ids in any format and encodes them', () => {
+  // QueUp decides what an id looks like; we don't second-guess its format
+  assert.equal(
+    oembedUrl({ type: 'youtube', fkid: 'short' }),
+    'https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dshort',
+  );
+  assert.equal(
+    oembedUrl({ type: 'soundcloud', fkid: 'abc' }),
+    'https://soundcloud.com/oembed?format=json&url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2Fabc',
+  );
+  assert.equal(
+    oembedUrl({ type: 'youtube', fkid: 'a&b=c' }),
+    'https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Da%26b%3Dc',
+  );
   assert.equal(
     oembedUrl(YT),
     'https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ',

@@ -33,14 +33,16 @@ export function classifyStatus(type, status) {
  */
 export function oembedUrl(song) {
   const type = String(song.type).toLowerCase();
-  const fkid = String(song.fkid);
-  if (type === 'youtube' && /^[A-Za-z0-9_-]{11}$/.test(fkid)) {
+  const fkid = song.fkid;
+  // the id's format is QueUp's business; encoding keeps any value inside the url
+  if (typeof fkid !== 'string' || fkid === '') return null;
+  if (type === 'youtube') {
     return (
       'https://www.youtube.com/oembed?format=json&url=' +
       encodeURIComponent('https://www.youtube.com/watch?v=' + fkid)
     );
   }
-  if (type === 'soundcloud' && /^\d+$/.test(fkid)) {
+  if (type === 'soundcloud') {
     return (
       'https://soundcloud.com/oembed?format=json&url=' +
       encodeURIComponent('https://api.soundcloud.com/tracks/' + fkid)
