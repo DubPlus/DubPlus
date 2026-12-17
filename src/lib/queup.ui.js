@@ -40,9 +40,9 @@ export function getBackgroundImage() {
  * @returns {HTMLIFrameElement | null}
  */
 export function getPlayerIframe() {
-  // there's only 1 iframe on the page but just in case I'm adding the
-  // `main` parent selector
-  return document.querySelector('main iframe');
+  // there's only 1 iframe on the page but just in case I'll specify a closest
+  // parent selector to avoid accidentally selecting the wrong iframe if that ever changes
+  return document.querySelector('[data-queup="video-player"] iframe');
 }
 
 /**
