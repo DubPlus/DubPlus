@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.2.4] - 2026-12-17
+
+### Fixed
+
+- Fixed the Snooze Video button not working due to Queup change
+
 ## [5.2.3] - 2026-11-16
 
 ### Fixed
