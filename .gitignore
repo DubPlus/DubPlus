@@ -2,8 +2,7 @@
 README.html
 *.zip
 private.json
-extensions/Chrome
-extensions/Firefox
+.amo-upload-uuid
 
 # Logs
 logs

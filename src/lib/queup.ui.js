@@ -33,25 +33,23 @@ export function getChatMessages(extra = '') {
  * @returns {HTMLDivElement | null}
  */
 export function getBackgroundImage() {
-  return document.querySelector(
-    'body > div:nth-child(2) > div > div:first-child',
-  );
+  return document.querySelector('[data-queup="background-image"]');
 }
 
 /**
  * @returns {HTMLIFrameElement | null}
  */
 export function getPlayerIframe() {
-  // there's only 1 iframe on the page but just in case I'm adding the
-  // `main` parent selector
-  return document.querySelector('main iframe');
+  // there's only 1 iframe on the page but just in case I'll specify a closest
+  // parent selector to avoid accidentally selecting the wrong iframe if that ever changes
+  return document.querySelector('[data-queup="video-player"] iframe');
 }
 
 /**
  * @returns {HTMLDivElement | null}
  */
 export function getPrivateMessageButton() {
-  return document.querySelector('button:has(> .lucide-mail)');
+  return document.querySelector('[data-queup="private-messages-button"]');
 }
 
 /**
@@ -78,7 +76,7 @@ export function getAddToPlaylist() {
 
 export function getPlayerButtonsContainer() {
   return document.querySelector(
-    '[data-queup="player-controls"] > div > div:last-child',
+    '[data-queup="player-controls"] div:has([data-queup="player-snooze-toggle"])',
   );
 }
 
@@ -87,24 +85,17 @@ export function getPlayerButtonsContainer() {
  * @returns {HTMLButtonElement | null}
  */
 export function getRoomQueueButton() {
-  // first try to find the button by its text content which would give use the most accurate result
-  const button =
-    Array.from(document.querySelectorAll('button')).filter((b) =>
-      b.textContent.trim().toLowerCase().includes('room queue'),
-    )?.[0] || null;
-  if (button) return button;
-  // if the panel is collapsed, the "room queue" text is gone so we need to rely on something else.
-  // There are 2 elements with lucide-users icons and right now the button we want turns up first
-  // TODO: see if Queup could add a data-attribute to this button
-  return document.querySelector('button:has(svg.lucide-users)');
+  return document.querySelector('[data-queup="room-queue-button"]');
 }
 
 /**
  *
- * @returns {HTMLDivElement | null}
+ * @returns {Element | null}
  */
 export function getRoomQueueContainer() {
-  return document.querySelector('main > div:last-child');
+  return document.querySelector(
+    '[style^="grid-area: main"]:has([data-queup="room-queue"])',
+  );
 }
 
 /**

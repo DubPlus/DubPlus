@@ -3,6 +3,38 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [5.2.4] - 2026-12-17
+
+### Fixed
+
+- Fixed the Snooze Video button not working due to Queup change
+
+## [5.2.3] - 2026-11-16
+
+### Fixed
+
+- Fixed layout bugs caused by Queup changing their HTML and CSS structure.
+  - The dub+ menu wasn't scrolling
+  - The dub+ menu's bottom wasn't anchoring to the right place.
+  - Pin menu was broken
+  - Flip interface was broken
+  - Pin Room Queue was broken
+- Fixed missing arrows from Menu headers
+
+### Other
+
+- updated background image getters to new `[data-queup="background-image"]` selector
+
+## [5.2.2] - 2026-11-09
+
+### Fixed
+
+- Fixed missing ETA and Snooze buttons in the player controls under the video. Queup changed the structure of their html which causes this to break
+
+### Other
+
+- improved a couple selectors in queup.ui.js
+
 ## [5.2.1] - 2026-10-14
 
 ### Other
